@@ -1,80 +1,50 @@
-# 🏗 Scaffold-ETH 2
+# MandalaMerge NFT
 
-<h4 align="center">
-  <a href="https://docs.scaffoldeth.io">Documentation</a> |
-  <a href="https://scaffoldeth.io">Website</a>
-</h4>
+https://mandalamerge.com
 
-🧪 An open-source, up-to-date toolkit for building decentralized applications (dapps) on the Ethereum blockchain. It's designed to make it easier for developers to create and deploy smart contracts and build user interfaces that interact with those contracts.
+![MandalaMerge](https://user-images.githubusercontent.com/466652/191620379-181d0f75-4a1a-424c-bd4d-8237a510ace2.png)
 
-⚙️ Built using NextJS, RainbowKit, Hardhat, Wagmi, Viem, and Typescript.
+This is a commemorative Mandala Merge NFT.
 
-- ✅ **Contract Hot Reload**: Your frontend auto-adapts to your smart contract as you edit it.
-- 🪝 **[Custom hooks](https://docs.scaffoldeth.io/hooks/)**: Collection of React hooks wrapper around [wagmi](https://wagmi.sh/) to simplify interactions with smart contracts with typescript autocompletion.
-- 🧱 [**Components**](https://docs.scaffoldeth.io/components/): Collection of common web3 components to quickly build your frontend.
-- 🔥 **Burner Wallet & Local Faucet**: Quickly test your application with a burner wallet and local faucet.
-- 🔐 **Integration with Wallet Providers**: Connect to different wallet providers and interact with the Ethereum network.
+The MandalaMerge NFT is an animated SVG saved on-chain.
 
-![Debug Contracts tab](https://github.com/scaffold-eth/scaffold-eth-2/assets/55535804/b237af0c-5027-4849-a5c1-2e31495cccb1)
+Each NFT is generated using a future RANDAO as a randomness source (available post-merge on Ethereum Proof of Stake). It's based on the https://github.com/scaffold-eth/scaffold-eth/tree/dice-game-using-future-difficulty-using-block-header branch (there you can read more about the random generation).
 
-## Requirements
+After the user mints a new mandala, he has to wait 10 blocks (about 2 minutes on mainnet), and then he has 256 blocks (about 50 minutes) to claim it.
 
-Before you begin, you need to install the following tools:
+In this way, the contract uses the mixHash header from the future block to generate an unpredictable NFT.
 
-- [Node (>= v20.18.3)](https://nodejs.org/en/download/)
-- Yarn ([v1](https://classic.yarnpkg.com/en/docs/install/) or [v2+](https://yarnpkg.com/getting-started/install))
-- [Git](https://git-scm.com/downloads)
+If the user fails to claim their mandala, it will look like an unfinished one (https://t.co/d1XXm6fzaW). 
 
-## Quickstart
+ 
+---
 
-To get started with Scaffold-ETH 2, follow the steps below:
+### 📦 install 📚
 
-1. Install dependencies if it was skipped in CLI:
-
-```
-cd my-dapp-example
+```bash
+git clone https://github.com/damianmarti/mandala-merge
+cd mandala-merge
 yarn install
 ```
+---
 
-2. Run a local network in the first terminal:
+### 🔭 Environment 📺
 
-```
-yarn chain
-```
+You'll have three terminals up for:
 
-This command starts a local Ethereum network using Hardhat. The network runs on your local machine and can be used for testing and development. You can customize the network configuration in `packages/hardhat/hardhat.config.ts`.
-
-3. On a second terminal, deploy the test contract:
-
-```
-yarn deploy
+```bash
+yarn chain   (hardhat backend)
+yarn start   (nextjs app frontend)
+yarn deploy  (to compile, deploy, and publish your contracts to the frontend)
 ```
 
-This command deploys a test smart contract to the local network. The contract is located in `packages/hardhat/contracts` and can be modified to suit your needs. The `yarn deploy` command uses the deploy script located in `packages/hardhat/deploy` to deploy the contract to the network. You can also customize the deploy script.
+> 👀 Visit your frontend at http://localhost:3000
 
-4. On a third terminal, start your NextJS app:
+> 👩‍💻 Rerun `yarn deploy --reset` whenever you want to deploy new contracts to the frontend.
 
-```
-yarn start
-```
-
-Visit your app on: `http://localhost:3000`. You can interact with your smart contract using the `Debug Contracts` page. You can tweak the app config in `packages/nextjs/scaffold.config.ts`.
-
-Run smart contract test with `yarn hardhat:test`
-
-- Edit your smart contracts in `packages/hardhat/contracts`
-- Edit your frontend homepage at `packages/nextjs/app/page.tsx`. For guidance on [routing](https://nextjs.org/docs/app/building-your-application/routing/defining-routes) and configuring [pages/layouts](https://nextjs.org/docs/app/building-your-application/routing/pages-and-layouts) checkout the Next.js documentation.
-- Edit your deployment scripts in `packages/hardhat/deploy`
+---
 
 
-## Documentation
 
-Visit our [docs](https://docs.scaffoldeth.io) to learn how to start building with Scaffold-ETH 2.
 
-To know more about its features, check out our [website](https://scaffoldeth.io).
 
-## Contributing to Scaffold-ETH 2
-
-We welcome contributions to Scaffold-ETH 2!
-
-Please see [CONTRIBUTING.MD](https://github.com/scaffold-eth/scaffold-eth-2/blob/main/CONTRIBUTING.md) for more information and guidelines for contributing to Scaffold-ETH 2.
