@@ -1,0 +1,75 @@
+<svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="faviconBg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#4f46e5"/>
+      <stop offset="30%" style="stop-color:#7c3aed"/>
+      <stop offset="70%" style="stop-color:#ec4899"/>
+      <stop offset="100%" style="stop-color:#f59e0b"/>
+    </radialGradient>
+
+    <radialGradient id="mandalaColors" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#fbbf24"/>
+      <stop offset="25%" style="stop-color:#f59e0b"/>
+      <stop offset="50%" style="stop-color:#ec4899"/>
+      <stop offset="75%" style="stop-color:#8b5cf6"/>
+      <stop offset="100%" style="stop-color:#3b82f6"/>
+    </radialGradient>
+
+    <!-- Petal pattern for mandala -->
+    <g id="smallPetal">
+      <path d="M 0,-6 Q -2,-4 0,-2 Q 2,-4 0,-6 Z" fill="none" stroke="url(#mandalaColors)" stroke-width="0.3"/>
+    </g>
+  </defs>
+
+  <!-- Background circle -->
+  <circle cx="16" cy="16" r="15" fill="url(#faviconBg)" stroke="#ffffff" stroke-width="0.5"/>
+
+  <!-- Mandala design -->
+  <g transform="translate(16,16)">
+    <!-- Outer petals (8 petals) -->
+    <g transform="scale(2)" opacity="0.8">
+      <use href="#smallPetal" transform="rotate(0)"/>
+      <use href="#smallPetal" transform="rotate(45)"/>
+      <use href="#smallPetal" transform="rotate(90)"/>
+      <use href="#smallPetal" transform="rotate(135)"/>
+      <use href="#smallPetal" transform="rotate(180)"/>
+      <use href="#smallPetal" transform="rotate(225)"/>
+      <use href="#smallPetal" transform="rotate(270)"/>
+      <use href="#smallPetal" transform="rotate(315)"/>
+    </g>
+
+    <!-- Middle petals (8 petals, offset) -->
+    <g transform="scale(1.3) rotate(22.5)" opacity="0.9">
+      <use href="#smallPetal" transform="rotate(0)"/>
+      <use href="#smallPetal" transform="rotate(45)"/>
+      <use href="#smallPetal" transform="rotate(90)"/>
+      <use href="#smallPetal" transform="rotate(135)"/>
+      <use href="#smallPetal" transform="rotate(180)"/>
+      <use href="#smallPetal" transform="rotate(225)"/>
+      <use href="#smallPetal" transform="rotate(270)"/>
+      <use href="#smallPetal" transform="rotate(315)"/>
+    </g>
+
+    <!-- Concentric circles -->
+    <g fill="none" stroke="url(#mandalaColors)" stroke-width="0.4">
+      <circle r="12" opacity="0.5"/>
+      <circle r="9" opacity="0.6"/>
+      <circle r="6" opacity="0.7"/>
+      <circle r="3" opacity="0.8"/>
+    </g>
+
+    <!-- Center pattern -->
+    <g fill="none" stroke="url(#mandalaColors)" stroke-width="0.3" opacity="0.9">
+      <polygon points="0,-3 2.6,-1.5 2.6,1.5 0,3 -2.6,1.5 -2.6,-1.5"/>
+      <circle r="1.5" stroke-width="0.4"/>
+    </g>
+
+    <!-- Cross lines -->
+    <g stroke="url(#mandalaColors)" stroke-width="0.2" opacity="0.6">
+      <line x1="0" y1="-12" x2="0" y2="12"/>
+      <line x1="-12" y1="0" x2="12" y2="0"/>
+      <line x1="-8.5" y1="-8.5" x2="8.5" y2="8.5"/>
+      <line x1="8.5" y1="-8.5" x2="-8.5" y2="8.5"/>
+    </g>
+  </g>
+</svg>
