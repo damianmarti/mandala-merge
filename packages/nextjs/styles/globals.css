@@ -18,24 +18,24 @@
 @plugin "daisyui/theme" {
   name: "light";
 
-  --color-primary: #93bbfb;
-  --color-primary-content: #212638;
-  --color-secondary: #dae8ff;
-  --color-secondary-content: #212638;
-  --color-accent: #93bbfb;
-  --color-accent-content: #212638;
-  --color-neutral: #212638;
+  --color-primary: #ff6b6b;
+  --color-primary-content: #ffffff;
+  --color-secondary: #4ecdc4;
+  --color-secondary-content: #ffffff;
+  --color-accent: #ffe66d;
+  --color-accent-content: #000000;
+  --color-neutral: #2d3748;
   --color-neutral-content: #ffffff;
-  --color-base-100: #ffffff;
-  --color-base-200: #f4f8ff;
-  --color-base-300: #dae8ff;
-  --color-base-content: #212638;
-  --color-info: #93bbfb;
-  --color-success: #34eeb6;
-  --color-warning: #ffcf72;
-  --color-error: #ff8863;
+  --color-base-100: #1a1a2e;
+  --color-base-200: #16213e;
+  --color-base-300: #0f172a;
+  --color-base-content: #e2e8f0;
+  --color-info: #3b82f6;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
 
-  --radius-field: 9999rem;
+  --radius-field: 0.5rem;
   --radius-box: 1rem;
   --tt-tailw: 6px;
 }
@@ -43,24 +43,24 @@
 @plugin "daisyui/theme" {
   name: "dark";
 
-  --color-primary: #212638;
-  --color-primary-content: #f9fbff;
-  --color-secondary: #323f61;
-  --color-secondary-content: #f9fbff;
-  --color-accent: #4969a6;
-  --color-accent-content: #f9fbff;
-  --color-neutral: #f9fbff;
-  --color-neutral-content: #385183;
-  --color-base-100: #385183;
-  --color-base-200: #2a3655;
-  --color-base-300: #212638;
-  --color-base-content: #f9fbff;
-  --color-info: #385183;
-  --color-success: #34eeb6;
-  --color-warning: #ffcf72;
-  --color-error: #ff8863;
+  --color-primary: #ff6b6b;
+  --color-primary-content: #ffffff;
+  --color-secondary: #4ecdc4;
+  --color-secondary-content: #ffffff;
+  --color-accent: #ffe66d;
+  --color-accent-content: #000000;
+  --color-neutral: #2d3748;
+  --color-neutral-content: #ffffff;
+  --color-base-100: #0f0f23;
+  --color-base-200: #1a1a2e;
+  --color-base-300: #16213e;
+  --color-base-content: #e2e8f0;
+  --color-info: #3b82f6;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
 
-  --radius-field: 9999rem;
+  --radius-field: 0.5rem;
   --radius-box: 1rem;
 
   --tt-tailw: 6px;
@@ -103,7 +103,56 @@
 
 :root,
 [data-theme] {
-  background: var(--color-base-200);
+  background: linear-gradient(135deg, var(--color-base-300) 0%, var(--color-base-200) 50%, var(--color-base-100) 100%);
+  min-height: 100vh;
+}
+
+/* Mystical background animation */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at center, transparent 0%, rgba(255, 107, 107, 0.1) 50%, transparent 100%);
+  animation: pulse 4s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.3; }
+  100% { opacity: 0.6; }
+}
+
+/* Custom animations for mandala theme */
+.animate-spin-slow {
+  animation: spin 20s linear infinite;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+/* Gradient text utilities */
+.text-gradient-mandala {
+  background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #ffe66d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glass morphism effect */
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .btn {

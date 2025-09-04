@@ -5,8 +5,9 @@ import "~~/styles/globals.css";
 import { getMetadata } from "~~/utils/scaffold-eth/getMetadata";
 
 export const metadata = getMetadata({
-  title: "Scaffold-ETH 2 App",
-  description: "Built with 🏗 Scaffold-ETH 2",
+  title: "Mandala Merge NFT - Sacred On-Chain Art",
+  description:
+    "Experience the first fully on-chain random NFT collection using RANDAO. Each Mandala Merge is a unique spiritual geometry stored forever on Ethereum.",
 });
 
 const ScaffoldEthApp = ({ children }: { children: React.ReactNode }) => {
