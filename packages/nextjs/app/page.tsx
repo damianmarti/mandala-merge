@@ -73,33 +73,87 @@ const Home: NextPage = () => {
 
   return (
     <div className="min-h-screen">
-      {/* Hero Section */}
-      <div className="relative overflow-hidden">
+      {/* Extended Hero Section */}
+      <div className="relative overflow-hidden" style={{ minHeight: "120vh" }}>
+        {/* Animated Background */}
         <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-secondary/20 to-accent/20 opacity-30"></div>
+        <div className="absolute inset-0 bg-gradient-to-tr from-accent/10 via-transparent to-primary/10 opacity-50 animate-pulse"></div>
+
+        {/* Floating Orbs */}
+        <div className="absolute top-20 left-10 w-32 h-32 bg-gradient-to-br from-primary/30 to-secondary/30 rounded-full blur-xl animate-float"></div>
+        <div
+          className="absolute top-40 right-20 w-24 h-24 bg-gradient-to-br from-secondary/30 to-accent/30 rounded-full blur-xl animate-float"
+          style={{ animationDelay: "2s" }}
+        ></div>
+        <div
+          className="absolute bottom-32 left-20 w-20 h-20 bg-gradient-to-br from-accent/30 to-primary/30 rounded-full blur-xl animate-float"
+          style={{ animationDelay: "4s" }}
+        ></div>
+        <div
+          className="absolute bottom-20 right-10 w-28 h-28 bg-gradient-to-br from-secondary/30 to-primary/30 rounded-full blur-xl animate-float"
+          style={{ animationDelay: "1s" }}
+        ></div>
+
         <div className="relative z-10 flex items-center justify-center min-h-screen px-4">
           <div className="text-center max-w-6xl mx-auto">
-            <div className="mb-8 mt-4">
+            <div className="mb-8 mt-4 relative">
+              {/* Glow effect behind mandala */}
+              <div className="absolute inset-0 bg-gradient-to-r from-primary via-secondary to-accent opacity-30 blur-3xl rounded-full animate-pulse"></div>
+
               <Image
                 src="/mandala.svg"
                 alt="Mandala Merge"
                 title="Mandala Merge"
                 width={448}
                 height={448}
-                className="w-80 h-80 lg:w-96 lg:h-96 xl:w-[28rem] xl:h-[28rem] mx-auto mb-8 animate-spin-slow filter drop-shadow-2xl"
+                className="relative z-10 w-80 h-80 lg:w-96 lg:h-96 xl:w-[28rem] xl:h-[28rem] mx-auto mb-8 filter drop-shadow-2xl hover:scale-105 transition-transform duration-500"
                 style={{ animation: "spin 20s linear infinite" }}
                 priority
               />
+
+              {/* Orbiting particles */}
+              <div className="absolute inset-0 pointer-events-none">
+                <div
+                  className="absolute top-1/2 left-1/2 w-2 h-2 bg-primary rounded-full animate-spin"
+                  style={{
+                    transformOrigin: "0 0",
+                    transform: "translate(-50%, -50%) translateX(200px)",
+                    animationDuration: "8s",
+                  }}
+                ></div>
+                <div
+                  className="absolute top-1/2 left-1/2 w-1.5 h-1.5 bg-secondary rounded-full animate-spin"
+                  style={{
+                    transformOrigin: "0 0",
+                    transform: "translate(-50%, -50%) translateX(180px)",
+                    animationDuration: "12s",
+                    animationDirection: "reverse",
+                  }}
+                ></div>
+                <div
+                  className="absolute top-1/2 left-1/2 w-1 h-1 bg-accent rounded-full animate-spin"
+                  style={{
+                    transformOrigin: "0 0",
+                    transform: "translate(-50%, -50%) translateX(220px)",
+                    animationDuration: "15s",
+                  }}
+                ></div>
+              </div>
             </div>
 
-            <h1 className="text-5xl lg:text-7xl font-bold mb-6 bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+            <h1 className="text-5xl lg:text-7xl font-bold mb-6 bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent animate-pulse">
               MANDALA MERGE
             </h1>
 
-            <h2 className="text-2xl lg:text-4xl font-semibold mb-8 text-base-content/90">
+            <div className="flex justify-center mb-6">
+              <div className="h-1 w-32 bg-gradient-to-r from-primary via-secondary to-accent rounded-full animate-pulse"></div>
+            </div>
+
+            <h2 className="text-2xl lg:text-4xl font-semibold mb-8 text-base-content/90 animate-fade-in">
               First Fully On-Chain Random NFT
             </h2>
 
-            <div className="space-y-6 text-lg lg:text-xl text-base-content/80 max-w-4xl mx-auto">
+            <div className="space-y-6 text-lg lg:text-xl text-base-content/80 max-w-4xl mx-auto backdrop-blur-sm bg-base-100/10 rounded-2xl p-8 border border-primary/20">
               <p className="leading-relaxed">
                 Experience the <span className="text-primary font-semibold">first NFT</span> generated using future{" "}
                 <a
@@ -127,20 +181,27 @@ const Home: NextPage = () => {
               </p>
             </div>
 
-            <div className="mt-12 mb-8 flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="mt-12 mb-8 flex flex-col sm:flex-row gap-6 justify-center">
               <Link
                 href="/yourNfts"
-                className="group relative overflow-hidden bg-gradient-to-r from-primary to-secondary hover:from-secondary hover:to-accent text-white font-bold py-4 px-8 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-2xl"
+                className="group relative overflow-hidden bg-gradient-to-r from-primary to-secondary hover:from-secondary hover:to-accent text-white font-bold py-5 px-10 rounded-full transition-all duration-500 transform hover:scale-110 shadow-2xl hover:shadow-primary/50 border border-white/20"
               >
-                <span className="relative z-10">Begin Your Journey</span>
-                <div className="absolute inset-0 bg-gradient-to-r from-accent to-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <span className="relative z-10 flex items-center gap-2">
+                  ✨ Begin Your Journey
+                  <span className="group-hover:translate-x-1 transition-transform duration-300">→</span>
+                </span>
+                <div className="absolute inset-0 bg-gradient-to-r from-accent to-primary opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div className="absolute -inset-1 bg-gradient-to-r from-primary via-secondary to-accent rounded-full blur opacity-30 group-hover:opacity-60 transition-opacity duration-500"></div>
               </Link>
 
               <a
                 href="#gallery"
-                className="group border-2 border-primary hover:border-secondary text-primary hover:text-secondary font-bold py-4 px-8 rounded-full transition-all duration-300 transform hover:scale-105"
+                className="group relative border-2 border-primary hover:border-secondary text-primary hover:text-white font-bold py-5 px-10 rounded-full transition-all duration-500 transform hover:scale-110 backdrop-blur-sm bg-base-100/10 hover:bg-secondary/20"
               >
-                Explore Gallery
+                <span className="flex items-center gap-2">
+                  🎨 Explore Gallery
+                  <span className="group-hover:translate-y-[-2px] transition-transform duration-300">↓</span>
+                </span>
               </a>
             </div>
           </div>
@@ -148,14 +209,29 @@ const Home: NextPage = () => {
       </div>
 
       {/* Gallery Section */}
-      <div id="gallery" className="relative py-16">
+      <div id="gallery" className="relative py-16 bg-gradient-to-b from-transparent via-base-200/30 to-transparent">
         <div className="max-w-7xl mx-auto px-4 pb-8">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl lg:text-5xl font-bold mb-4 bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
-              Sacred Gallery
-            </h2>
-            <p className="text-xl text-base-content/80">
-              Discover the unique mandala NFTs created by cosmic randomness
+          <div className="text-center mb-16">
+            <div className="relative inline-block">
+              <h2 className="text-4xl lg:text-6xl font-bold mb-6 bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent relative z-10">
+                Sacred Gallery
+              </h2>
+              <div className="absolute inset-0 bg-gradient-to-r from-primary/20 via-secondary/20 to-accent/20 blur-xl rounded-full"></div>
+            </div>
+
+            <div className="flex justify-center mb-6">
+              <div className="flex gap-2">
+                <div className="w-2 h-2 bg-primary rounded-full animate-pulse"></div>
+                <div
+                  className="w-2 h-2 bg-secondary rounded-full animate-pulse"
+                  style={{ animationDelay: "0.5s" }}
+                ></div>
+                <div className="w-2 h-2 bg-accent rounded-full animate-pulse" style={{ animationDelay: "1s" }}></div>
+              </div>
+            </div>
+
+            <p className="text-xl lg:text-2xl text-base-content/80 max-w-2xl mx-auto leading-relaxed">
+              Discover the unique mandala NFTs created by cosmic randomness and sacred geometry
             </p>
           </div>
 
@@ -230,7 +306,7 @@ const Home: NextPage = () => {
                   <button
                     onClick={() => setPage(Math.max(1, page - 1))}
                     disabled={page <= 1}
-                    className="group relative bg-gradient-to-r from-primary/20 to-secondary/20 hover:from-primary hover:to-secondary text-base-content hover:text-white font-semibold py-3 px-6 rounded-full transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:hover:scale-100 disabled:hover:from-primary/20 disabled:hover:to-secondary/20 border border-primary/30"
+                    className="group relative bg-gradient-to-r from-primary/20 to-secondary/20 hover:from-primary hover:to-secondary text-base-content hover:text-white font-semibold py-3 px-6 rounded-full transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:hover:scale-100 disabled:hover:from-primary/20 disabled:hover:to-secondary/20 disabled:cursor-not-allowed hover:cursor-pointer border border-primary/30"
                   >
                     ← Previous
                   </button>
@@ -245,7 +321,7 @@ const Home: NextPage = () => {
                   <button
                     onClick={() => setPage(page + 1)}
                     disabled={page * perPage >= Number(totalSupply)}
-                    className="group relative bg-gradient-to-r from-secondary/20 to-accent/20 hover:from-secondary hover:to-accent text-base-content hover:text-white font-semibold py-3 px-6 rounded-full transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:hover:scale-100 disabled:hover:from-secondary/20 disabled:hover:to-accent/20 border border-secondary/30"
+                    className="group relative bg-gradient-to-r from-secondary/20 to-accent/20 hover:from-secondary hover:to-accent text-base-content hover:text-white font-semibold py-3 px-6 rounded-full transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:hover:scale-100 disabled:hover:from-secondary/20 disabled:hover:to-accent/20 disabled:cursor-not-allowed hover:cursor-pointer border border-secondary/30"
                   >
                     Next →
                   </button>

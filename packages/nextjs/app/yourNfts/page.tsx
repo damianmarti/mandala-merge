@@ -374,176 +374,368 @@ const YourNfts: NextPage = () => {
   }, [yourNfts, publicClient]);
 
   return (
-    <div className="flex items-center flex-col grow pt-10">
-      {/* Header Section */}
-      <div className="max-w-4xl mx-auto px-5 pb-6">
-        <div className="text-center space-y-4">
-          <p className="text-3xl font-bold">
-            Only <strong>1,111 Mandala Merge</strong> available on a price curve <strong>increasing 0.0001 ETH</strong>{" "}
-            with each new mint.
-          </p>
-          <p className="text-2xl">
-            50% from sales goes to fund builders at{" "}
-            <a
-              href="https://buidlguidl.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary hover:text-primary-focus underline"
-            >
-              BuidlGuidl
-            </a>
-            !
-          </p>
-        </div>
-      </div>
+    <div className="min-h-screen">
+      {/* Enhanced Hero Section */}
+      <div className="relative overflow-hidden pt-10 pb-16">
+        {/* Animated Background */}
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/15 via-secondary/15 to-accent/15 opacity-40"></div>
+        <div className="absolute inset-0 bg-gradient-to-tr from-accent/10 via-transparent to-primary/10 opacity-30 animate-pulse"></div>
 
-      {/* Instructions Section */}
-      <div className="max-w-4xl mx-auto px-5 pb-6">
-        <div className="bg-base-200 rounded-lg p-6">
-          <h2 className="text-2xl font-bold mb-4">Mint Steps:</h2>
-          <ol className="list-decimal list-inside space-y-4 text-lg">
-            <li>
-              <strong>Mint:</strong> you will create a new Mandala Merge NFT
-            </li>
-            <li>
-              <strong>Claim:</strong> after minting, you have to wait 10 Ethereum blocks (about 2 minutes) and then you
-              can claim your Mandala Merge NFT.
-              <ul className="list-disc list-inside mt-2 ml-4 space-y-2 text-base">
-                <li>
-                  This is to ensure you get an unpredictable random Mandala using the new feature{" "}
-                  <a
-                    href="https://eips.ethereum.org/EIPS/eip-4399"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-primary hover:text-primary-focus underline"
-                  >
-                    RANDAO
-                  </a>{" "}
-                  as randomness source (available post merge on Ethereum Proof of Stake).
-                </li>
-                <li>This is the first NFT to use a fully on-chain unpredictable random generator.</li>
-                <li>You must claim your Mandala before the next 256 Ethereum blocks (about 50 minutes).</li>
-                <li>If you fail to claim your Mandala in this time window, your Mandala will not look finished.</li>
-              </ul>
-            </li>
-          </ol>
-        </div>
-      </div>
+        {/* Floating Orbs */}
+        <div className="absolute top-20 left-10 w-24 h-24 bg-gradient-to-br from-primary/30 to-secondary/30 rounded-full blur-xl animate-float"></div>
+        <div
+          className="absolute top-32 right-16 w-20 h-20 bg-gradient-to-br from-secondary/30 to-accent/30 rounded-full blur-xl animate-float"
+          style={{ animationDelay: "2s" }}
+        ></div>
+        <div
+          className="absolute bottom-20 left-16 w-16 h-16 bg-gradient-to-br from-accent/30 to-primary/30 rounded-full blur-xl animate-float"
+          style={{ animationDelay: "4s" }}
+        ></div>
 
-      {/* Mint Section */}
-      <div className="text-center pb-8">
-        {!connectedAddress ? (
-          <div className="mb-6 scale-150 transform">
-            <RainbowKitCustomConnectButton />
-          </div>
-        ) : (
-          <button
-            className="btn btn-primary text-xl px-12 py-6 mb-6 min-h-[4rem]"
-            onClick={async () => {
-              if (!mandalaMergeContract) {
-                console.log("Contract not available");
-                return;
-              }
+        <div className="relative z-10 flex items-center flex-col">
+          {/* Enhanced Header Section */}
+          <div className="max-w-5xl mx-auto px-5 pb-8">
+            <div className="text-center space-y-6 backdrop-blur-sm bg-base-100/10 rounded-3xl p-8 border border-primary/20">
+              <div className="relative inline-block mb-4">
+                <h1 className="text-4xl lg:text-5xl font-bold bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+                  Sacred Minting Portal
+                </h1>
+                <div className="absolute inset-0 bg-gradient-to-r from-primary/20 via-secondary/20 to-accent/20 blur-xl rounded-full"></div>
+              </div>
 
-              try {
-                const priceRightNow = await mandalaMergeContract.read.price();
-                await writeMandalaContract({
-                  functionName: "mintItem",
-                  value: priceRightNow,
-                  gas: 2500000n,
-                });
-                setRefreshTrigger(prev => prev + 1);
-              } catch (e) {
-                console.log("mint failed", e);
-              }
-            }}
-            disabled={!mandalaMergeContract}
-          >
-            MINT for {priceToMint ? Number(formatEther(priceToMint)).toFixed(4) : "0.0000"} ETH
-          </button>
-        )}
-        <p className="text-2xl font-bold">{mandalasLeft} left</p>
-      </div>
-      {/* Your NFTs Section */}
-      <div className="w-full max-w-6xl mx-auto px-4">
-        <h2 className="text-3xl font-bold text-center mb-8">Your Mandala Merge NFTs</h2>
-
-        {loadingNfts ? (
-          <div className="flex justify-center items-center py-20">
-            <div className="loading loading-spinner loading-lg"></div>
-          </div>
-        ) : yourNfts.length === 0 ? (
-          <div className="text-center py-20">
-            <p className="text-xl text-base-content/70">You don&apos;t own any Mandala Merge NFTs yet.</p>
-            <p className="text-lg text-base-content/50 mt-2">Mint your first one above!</p>
-          </div>
-        ) : (
-          <div className="space-y-8">
-            {yourNfts.map(item => {
-              const id = Number(item.id);
-              const claimStatus = readyToClaim[id.toString()];
-
-              return (
-                <div key={`nft_${id}`} className="bg-base-100 rounded-lg shadow-lg overflow-hidden max-w-4xl mx-auto">
-                  {item.claimed || (claimStatus && claimStatus.missed) ? (
-                    // Claimed NFT Card
-                    <Link href={`/token/${id}`}>
-                      <div className="cursor-pointer hover:bg-base-200/50 transition-colors duration-300">
-                        <div className="p-4 border-b border-base-200">
-                          <h3 className="text-xl font-semibold">{item.name || `Mandala Merge #${id}`}</h3>
-                        </div>
-                        <div className="p-4 flex justify-center">
-                          {item.image && (
-                            <Image
-                              src={item.image}
-                              alt={item.name || `Mandala Merge #${id}`}
-                              width={600}
-                              height={600}
-                              className="max-w-full h-auto rounded"
-                              unoptimized
-                            />
-                          )}
-                        </div>
-                      </div>
-                    </Link>
-                  ) : (
-                    // Unclaimed NFT Card
-                    <div className="min-h-[600px] flex flex-col">
-                      <div className="p-4 border-b border-base-200">
-                        <h3 className="text-xl font-semibold">Mandala Merge #{id}</h3>
-                      </div>
-                      <div className="flex-1 flex flex-col items-center justify-center p-8 space-y-6">
-                        <p className="text-2xl font-semibold text-base-content/70">NFT not claimed yet</p>
-
-                        <button
-                          className="btn btn-primary btn-lg"
-                          onClick={() => claim(item.id)}
-                          disabled={!claimStatus || !claimStatus.ready}
-                        >
-                          Claim
-                        </button>
-
-                        <div className="text-center">
-                          {claimStatus && claimStatus.ready ? (
-                            <p className="text-success font-semibold">✅ Ready to Claim!</p>
-                          ) : claimStatus && claimStatus.missed ? (
-                            <p className="text-error font-semibold">❌ Claim window missed</p>
-                          ) : claimStatus && claimStatus.blocks ? (
-                            <p className="text-warning">
-                              ⏳ Not ready to claim. You have to wait <strong>{claimStatus.blocks}</strong> blocks
-                            </p>
-                          ) : (
-                            <p className="text-base-content/50">Loading claim status...</p>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  )}
+              <div className="flex justify-center mb-6">
+                <div className="flex gap-2">
+                  <div className="w-2 h-2 bg-primary rounded-full animate-pulse"></div>
+                  <div
+                    className="w-2 h-2 bg-secondary rounded-full animate-pulse"
+                    style={{ animationDelay: "0.5s" }}
+                  ></div>
+                  <div className="w-2 h-2 bg-accent rounded-full animate-pulse" style={{ animationDelay: "1s" }}></div>
                 </div>
-              );
-            })}
+              </div>
+
+              <p className="text-2xl lg:text-3xl font-bold leading-relaxed">
+                Only <span className="text-primary">1,111 Mandala Merge</span> available on a price curve{" "}
+                <span className="text-secondary">increasing 0.0001 ETH</span> with each new mint.
+              </p>
+              <p className="text-xl lg:text-2xl text-base-content/80">
+                50% from sales goes to fund builders at{" "}
+                <a
+                  href="https://buidlguidl.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-accent hover:text-primary underline transition-colors duration-300"
+                >
+                  BuidlGuidl
+                </a>
+                ! ✨
+              </p>
+            </div>
           </div>
-        )}
+
+          {/* Enhanced Instructions Section */}
+          <div className="max-w-5xl mx-auto px-5 pb-8">
+            <div className="bg-gradient-to-br from-base-200/80 to-base-300/50 backdrop-blur-sm rounded-3xl p-8 border border-secondary/20 shadow-2xl">
+              <div className="text-center mb-6">
+                <h2 className="text-3xl lg:text-4xl font-bold bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent mb-2">
+                  Sacred Ritual Steps
+                </h2>
+                <div className="flex justify-center">
+                  <div className="h-1 w-20 bg-gradient-to-r from-secondary to-accent rounded-full"></div>
+                </div>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="bg-gradient-to-br from-primary/10 to-secondary/10 rounded-2xl p-6 border border-primary/20">
+                  <div className="flex items-center gap-3 mb-4">
+                    <span className="flex items-center justify-center w-10 h-10 bg-gradient-to-r from-primary to-secondary text-white rounded-full font-bold">
+                      1
+                    </span>
+                    <h3 className="text-xl font-bold text-primary">Mint</h3>
+                  </div>
+                  <p className="text-base-content/80 leading-relaxed">
+                    Create a new Mandala Merge NFT and initiate the cosmic generation process. This begins your journey
+                    into sacred geometry.
+                  </p>
+                </div>
+
+                <div className="bg-gradient-to-br from-secondary/10 to-accent/10 rounded-2xl p-6 border border-secondary/20">
+                  <div className="flex items-center gap-3 mb-4">
+                    <span className="flex items-center justify-center w-10 h-10 bg-gradient-to-r from-secondary to-accent text-white rounded-full font-bold">
+                      2
+                    </span>
+                    <h3 className="text-xl font-bold text-secondary">Claim</h3>
+                  </div>
+                  <p className="text-base-content/80 leading-relaxed mb-4">
+                    After 10 Ethereum blocks (~2 minutes), claim your unique Mandala using cosmic randomness.
+                  </p>
+
+                  <div className="space-y-3 text-sm">
+                    <div className="flex items-start gap-2">
+                      <span className="text-accent">✦</span>
+                      <span>
+                        Uses{" "}
+                        <a
+                          href="https://eips.ethereum.org/EIPS/eip-4399"
+                          target="_blank"
+                          className="text-accent hover:text-primary underline transition-colors"
+                        >
+                          RANDAO
+                        </a>{" "}
+                        for true randomness
+                      </span>
+                    </div>
+                    <div className="flex items-start gap-2">
+                      <span className="text-accent">✦</span>
+                      <span>First fully on-chain unpredictable generator</span>
+                    </div>
+                    <div className="flex items-start gap-2">
+                      <span className="text-accent">✦</span>
+                      <span>Claim within 256 blocks (~50 minutes) or lose completion</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Enhanced Mint Section */}
+      <div className="relative py-16 bg-gradient-to-b from-transparent via-base-200/20 to-transparent">
+        <div className="max-w-4xl mx-auto px-5">
+          <div className="text-center backdrop-blur-sm bg-base-100/10 rounded-3xl p-10 border border-primary/20 shadow-2xl">
+            <div className="mb-8">
+              <h2 className="text-3xl lg:text-4xl font-bold bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent mb-4">
+                Cosmic Minting Chamber
+              </h2>
+              <div className="flex justify-center mb-6">
+                <div className="h-1 w-24 bg-gradient-to-r from-primary to-accent rounded-full animate-pulse"></div>
+              </div>
+              <p className="text-xl lg:text-2xl font-bold text-primary mb-2">
+                {mandalasLeft} Sacred Geometries Remaining
+              </p>
+              <p className="text-base-content/70">Each one unique, each one eternal</p>
+            </div>
+
+            {!connectedAddress ? (
+              <div className="mb-8">
+                <div className="mb-4">
+                  <p className="text-lg text-base-content/80 mb-6">Connect your wallet to begin the sacred ritual</p>
+                </div>
+                <div className="scale-125 transform">
+                  <RainbowKitCustomConnectButton />
+                </div>
+              </div>
+            ) : (
+              <div className="mb-8">
+                <button
+                  className="group relative overflow-hidden bg-gradient-to-r from-primary to-secondary hover:from-secondary hover:to-accent text-white font-bold text-xl px-16 py-6 rounded-full transition-all duration-500 transform hover:scale-110 shadow-2xl hover:shadow-primary/50 border border-white/20 min-h-[5rem]"
+                  onClick={async () => {
+                    if (!mandalaMergeContract) {
+                      console.log("Contract not available");
+                      return;
+                    }
+
+                    try {
+                      const priceRightNow = await mandalaMergeContract.read.price();
+                      await writeMandalaContract({
+                        functionName: "mintItem",
+                        value: priceRightNow,
+                        gas: 2500000n,
+                      });
+                      setRefreshTrigger(prev => prev + 1);
+                    } catch (e) {
+                      console.log("mint failed", e);
+                    }
+                  }}
+                  disabled={!mandalaMergeContract}
+                >
+                  <span className="relative z-10 flex items-center gap-3">
+                    ✨ MINT SACRED MANDALA
+                    <span className="text-lg">
+                      {priceToMint ? Number(formatEther(priceToMint)).toFixed(4) : "0.0000"} ETH
+                    </span>
+                  </span>
+                  <div className="absolute inset-0 bg-gradient-to-r from-accent to-primary opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                  <div className="absolute -inset-1 bg-gradient-to-r from-primary via-secondary to-accent rounded-full blur opacity-30 group-hover:opacity-60 transition-opacity duration-500"></div>
+                </button>
+
+                <p className="text-sm text-base-content/60 mt-4">
+                  Price increases with each mint • Forever on-chain • Cosmic randomness
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+      {/* Enhanced Your NFTs Section */}
+      <div className="relative py-16">
+        <div className="w-full max-w-7xl mx-auto px-4">
+          <div className="text-center mb-12">
+            <div className="relative inline-block">
+              <h2 className="text-4xl lg:text-5xl font-bold bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent mb-4">
+                Your Sacred Collection
+              </h2>
+              <div className="absolute inset-0 bg-gradient-to-r from-primary/20 via-secondary/20 to-accent/20 blur-xl rounded-full"></div>
+            </div>
+
+            <div className="flex justify-center mb-6">
+              <div className="flex gap-2">
+                <div className="w-2 h-2 bg-primary rounded-full animate-pulse"></div>
+                <div
+                  className="w-2 h-2 bg-secondary rounded-full animate-pulse"
+                  style={{ animationDelay: "0.5s" }}
+                ></div>
+                <div className="w-2 h-2 bg-accent rounded-full animate-pulse" style={{ animationDelay: "1s" }}></div>
+              </div>
+            </div>
+
+            <p className="text-lg text-base-content/80">Your personal gallery of cosmic mandala artworks</p>
+          </div>
+
+          {loadingNfts ? (
+            <div className="flex justify-center items-center py-20">
+              <div className="relative">
+                <div className="loading loading-spinner loading-lg text-primary"></div>
+                <p className="mt-4 text-base-content/70">Discovering your sacred collection...</p>
+              </div>
+            </div>
+          ) : yourNfts.length === 0 ? (
+            <div className="text-center py-20">
+              <div className="mb-6">
+                <div className="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center">
+                  <span className="text-4xl">🔮</span>
+                </div>
+              </div>
+              <p className="text-2xl font-bold text-base-content/70 mb-2">Your cosmic journey awaits</p>
+              <p className="text-lg text-base-content/50">
+                Mint your first sacred mandala above to begin your collection!
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-8">
+              {yourNfts.map(item => {
+                const id = Number(item.id);
+                const claimStatus = readyToClaim[id.toString()];
+
+                return (
+                  <div
+                    key={`nft_${id}`}
+                    className="group bg-gradient-to-br from-base-200/50 to-base-300/50 backdrop-blur-sm rounded-3xl shadow-2xl overflow-hidden max-w-5xl mx-auto border border-primary/20 hover:border-primary/40 transition-all duration-500 hover:shadow-primary/20"
+                  >
+                    {item.claimed || (claimStatus && claimStatus.missed) ? (
+                      // Enhanced Claimed NFT Card
+                      <Link href={`/token/${id}`}>
+                        <div className="cursor-pointer hover:bg-primary/5 transition-all duration-500 relative">
+                          <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-secondary/5 to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+
+                          <div className="relative z-10">
+                            <div className="p-6 border-b border-primary/20">
+                              <div className="flex items-center justify-between">
+                                <h3 className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                                  {item.name || `Mandala Merge #${id}`}
+                                </h3>
+                                <span className="px-3 py-1 bg-gradient-to-r from-secondary to-accent text-white text-sm font-semibold rounded-full">
+                                  ✧ MANIFESTED ✧
+                                </span>
+                              </div>
+                              <p className="text-sm text-base-content/60 mt-1">Sacred Token #{id}</p>
+                            </div>
+
+                            <div className="p-6 flex justify-center">
+                              {item.image && (
+                                <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-primary/10 to-secondary/10 p-4 group-hover:scale-[1.02] transition-transform duration-500">
+                                  <Image
+                                    src={item.image}
+                                    alt={item.name || `Mandala Merge #${id}`}
+                                    width={600}
+                                    height={600}
+                                    className="max-w-full h-auto rounded-xl shadow-lg"
+                                    unoptimized
+                                  />
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      </Link>
+                    ) : (
+                      // Enhanced Unclaimed NFT Card
+                      <div className="min-h-[600px] flex flex-col relative">
+                        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-secondary/5 to-accent/5 opacity-50"></div>
+
+                        <div className="relative z-10">
+                          <div className="p-6 border-b border-primary/20">
+                            <div className="flex items-center justify-between">
+                              <h3 className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                                Mandala Merge #{id}
+                              </h3>
+                              <span className="px-3 py-1 bg-gradient-to-r from-base-content/20 to-base-content/30 text-base-content/70 text-sm font-semibold rounded-full border border-base-content/20">
+                                ⧗ AWAITING CLAIM ⧗
+                              </span>
+                            </div>
+                            <p className="text-sm text-base-content/60 mt-1">Sacred Token #{id}</p>
+                          </div>
+
+                          <div className="flex-1 flex flex-col items-center justify-center p-10 space-y-8">
+                            <div className="text-center">
+                              <div className="w-32 h-32 mx-auto mb-6 rounded-full bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center">
+                                <span className="text-6xl">🔮</span>
+                              </div>
+                              <p className="text-3xl font-bold text-base-content/70 mb-2">Sacred Geometry Awaits</p>
+                              <p className="text-lg text-base-content/60">Your mandala is ready for manifestation</p>
+                            </div>
+
+                            <button
+                              className="group relative overflow-hidden bg-gradient-to-r from-primary to-secondary hover:from-secondary hover:to-accent text-white font-bold text-lg px-12 py-4 rounded-full transition-all duration-500 transform hover:scale-110 shadow-2xl hover:shadow-primary/50 border border-white/20 disabled:opacity-50 disabled:hover:scale-100"
+                              onClick={() => claim(item.id)}
+                              disabled={!claimStatus || !claimStatus.ready}
+                            >
+                              <span className="relative z-10 flex items-center gap-2">✨ CLAIM YOUR MANDALA</span>
+                              <div className="absolute inset-0 bg-gradient-to-r from-accent to-primary opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                            </button>
+
+                            <div className="text-center">
+                              {claimStatus && claimStatus.ready ? (
+                                <div className="p-4 bg-gradient-to-r from-secondary/20 to-accent/20 rounded-2xl border border-secondary/30">
+                                  <p className="text-secondary font-bold text-lg flex items-center justify-center gap-2">
+                                    ✅ Ready to Claim!
+                                  </p>
+                                  <p className="text-sm text-base-content/70 mt-1">The cosmic window is open</p>
+                                </div>
+                              ) : claimStatus && claimStatus.missed ? (
+                                <div className="p-4 bg-gradient-to-r from-error/20 to-error/30 rounded-2xl border border-error/30">
+                                  <p className="text-error font-bold text-lg flex items-center justify-center gap-2">
+                                    ⚠️ Claim Window Missed
+                                  </p>
+                                  <p className="text-sm text-base-content/70 mt-1">The cosmic timing has passed</p>
+                                </div>
+                              ) : claimStatus && claimStatus.blocks ? (
+                                <div className="p-4 bg-gradient-to-r from-warning/20 to-warning/30 rounded-2xl border border-warning/30">
+                                  <p className="text-warning font-bold text-lg flex items-center justify-center gap-2">
+                                    ⏳ Cosmic Preparation
+                                  </p>
+                                  <p className="text-sm text-base-content/70 mt-1">
+                                    Wait <strong>{claimStatus.blocks}</strong> more blocks for manifestation
+                                  </p>
+                                </div>
+                              ) : (
+                                <div className="p-4 bg-gradient-to-r from-base-content/10 to-base-content/20 rounded-2xl border border-base-content/20">
+                                  <p className="text-base-content/50 font-medium">Checking cosmic alignment...</p>
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
