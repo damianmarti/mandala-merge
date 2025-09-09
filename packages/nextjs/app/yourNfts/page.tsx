@@ -542,7 +542,7 @@ const YourNfts: NextPage = () => {
                       await writeMandalaContract({
                         functionName: "mintItem",
                         value: priceRightNow,
-                        gas: 2500000n,
+                        gas: 500000n,
                       });
                       setRefreshTrigger(prev => prev + 1);
                     } catch (e) {
