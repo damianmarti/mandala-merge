@@ -530,7 +530,7 @@ const YourNfts: NextPage = () => {
             ) : (
               <div className="mb-8">
                 <button
-                  className="group relative overflow-hidden bg-gradient-to-r from-primary to-secondary hover:from-secondary hover:to-accent text-white font-bold text-xl px-16 py-6 rounded-full transition-all duration-500 transform hover:scale-110 shadow-2xl hover:shadow-primary/50 border border-white/20 min-h-[5rem]"
+                  className="group relative overflow-hidden bg-gradient-to-r from-primary to-secondary hover:from-secondary hover:to-accent text-white font-bold text-xl px-16 py-6 rounded-full transition-all duration-500 transform hover:scale-110 shadow-2xl hover:shadow-primary/50 border border-white/20 min-h-[5rem] cursor-pointer"
                   onClick={async () => {
                     if (!mandalaMergeContract) {
                       console.log("Contract not available");
@@ -688,7 +688,7 @@ const YourNfts: NextPage = () => {
                             </div>
 
                             <button
-                              className="group relative overflow-hidden bg-gradient-to-r from-primary to-secondary hover:from-secondary hover:to-accent text-white font-bold text-lg px-12 py-4 rounded-full transition-all duration-500 transform hover:scale-110 shadow-2xl hover:shadow-primary/50 border border-white/20 disabled:opacity-50 disabled:hover:scale-100"
+                              className="group relative overflow-hidden bg-gradient-to-r from-primary to-secondary hover:from-secondary hover:to-accent text-white font-bold text-lg px-12 py-4 rounded-full transition-all duration-500 transform hover:scale-110 shadow-2xl hover:shadow-primary/50 border border-white/20 disabled:opacity-50 disabled:hover:scale-100 cursor-pointer"
                               onClick={() => claim(item.id)}
                               disabled={!claimStatus || !claimStatus.ready}
                             >
